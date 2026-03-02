@@ -23,4 +23,10 @@ for line in logs:
 
 # Convert to DataFrame for easier analysis
 df_logs = pd.DataFrame(parsed_logs)
-print(df_logs.head()) 
+print(df_logs.head())
+
+import numpy as np
+#Simulate 50 minutes of normal login attempts counts(around 5 per minutes)
+np.random.seed(42) # for reproducible example
+normal_counts = np.random.poisson(lam=5,size=50)
+
