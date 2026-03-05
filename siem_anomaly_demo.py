@@ -12,6 +12,9 @@ logs = [
     "2025-03-06 08:00:00, INFO, user login success, user:admin",
     "2025-03-06 08:01:23, INFO,user login success,user:alice",
     "2025-03-06 08:02:45, ERROR, Failed login attempt, user:alice",
+    "2025-03-06 08:02:45, INFO,  login success, user:devesh",
+    "2025-03-06 08:02:45, ERROR, Failed login attempt, user:rahul",
+    "2025-03-06 08:02:45, INFO,  login success, user:rajveer",
     # ...(more log lines)
 ]
 
@@ -31,7 +34,7 @@ print(df_logs.head())
 
 # Simulate 50 minutes of normal login attempts counts(around 5 per minutes)
 np.random.seed(42)  # for reproducible example
-normal_counts = np.random.poisson(lam=5, size=50)
+normal_counts = np.random.poisson(lam=5, size=200)
 
 # Simulate anomaly: a spike in login attempts(e.g an attacker tries 30+ times in a minute)
 anomalous_counts = np.array([30, 40, 50])
